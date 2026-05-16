@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Document</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 100%;
+			height:1200;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1, h2, h3, h4, h5, h6 { margin-top: 1.5rem; margin-bottom: 1rem; }
+        pre { background: #f6f8fa; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+        code { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 3px; }
+        blockquote { border-left: 4px solid #dfe2e5; padding-left: 1rem; margin: 1rem 0; color: #6a737d; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #dfe2e5; padding: 0.5rem; text-align: left; }
+        th { background: #f6f8fa; }
+    </style>
+</head>
+<body>
+<h1 id="h1-r-"><a name="R 笔记：数据结构、数据输入与基础操作" class="reference-link"></a><span class="header-link octicon octicon-link"></span>R 笔记：数据结构、数据输入与基础操作</h1><hr>
+<h2 id="h2-1-vector"><a name="1. 向量 vector" class="reference-link"></a><span class="header-link octicon octicon-link"></span>1. 向量 vector</h2><p>向量是 R 中最基础的数据结构，用 <code>c()</code> 创建。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">5</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">6</span><span class="pun">,</span><span class="pln"> </span><span class="pun">-</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">b </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"one"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"two"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"three"</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">c </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="pln">TRUE</span><span class="pun">,</span><span class="pln"> TRUE</span><span class="pun">,</span><span class="pln"> TRUE</span><span class="pun">,</span><span class="pln"> FALSE</span><span class="pun">,</span><span class="pln"> TRUE</span><span class="pun">,</span><span class="pln"> FALSE</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="str">`</span></code></li></ol></pre>
+<h3 id="h3-1-1-"><a name="1.1 向量中的数据类型" class="reference-link"></a><span class="header-link octicon octicon-link"></span>1.1 向量中的数据类型</h3><p>R 中常见的基本类型：</p>
+<table data-extentions-extra-tablecapture-id="518095">
+<thead>
+<tr>
+<th>类型</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numeric 数值型</td>
+<td><code>1, 2, 3.5</code></td>
+</tr>
+<tr>
+<td>character 字符型</td>
+<td><code>"one", "two"</code></td>
+</tr>
+<tr>
+<td>logical 逻辑型</td>
+<td><code>TRUE, FALSE</code></td>
+</tr>
+</tbody>
+</table>
+<p>注意：一个普通向量中通常只能存放同一种类型的数据。</p>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="str">"two"</span><span class="pun">,</span><span class="pln"> TRUE</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">x</span></code></li></ol></pre>
+<p>R 会自动把所有元素转换为同一种类型，通常会转换成字符型。</p>
+<hr>
+<h2 id="h2-2-"><a name="2. 向量索引" class="reference-link"></a><span class="header-link octicon octicon-link"></span>2. 向量索引</h2><p>R 的索引从 <code>1</code> 开始，不是从 <code>0</code> 开始。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"k"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"j"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"h"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"a"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"c"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"m"</span><span class="pun">)</span></code></li></ol></pre>
+<h3 id="h3-2-1-"><a name="2.1 取单个元素" class="reference-link"></a><span class="header-link octicon octicon-link"></span>2.1 取单个元素</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a</span><span class="pun">[</span><span class="lit">3</span><span class="pun">]</span></code></li></ol></pre>
+<p>结果是第 3 个元素：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="str">"h"</span></code></li></ol></pre>
+<h3 id="h3-2-2-"><a name="2.2 取多个指定位置的元素" class="reference-link"></a><span class="header-link octicon octicon-link"></span>2.2 取多个指定位置的元素</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a</span><span class="pun">[</span><span class="pln">c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">5</span><span class="pun">)]</span></code></li></ol></pre>
+<p>表示取第 1、3、5 个元素。</p>
+<h3 id="h3-2-3-"><a name="2.3 取连续位置的元素" class="reference-link"></a><span class="header-link octicon octicon-link"></span>2.3 取连续位置的元素</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a</span><span class="pun">[</span><span class="lit">2</span><span class="pun">:</span><span class="lit">6</span><span class="pun">]</span></code></li></ol></pre>
+<p>表示取第 2 到第 6 个元素。</p>
+<hr>
+<h2 id="h2-3-matrix"><a name="3. 矩阵 matrix" class="reference-link"></a><span class="header-link octicon octicon-link"></span>3. 矩阵 matrix</h2><p>矩阵是二维数据结构，所有元素必须是同一种类型。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">y </span><span class="pun">&lt;-</span><span class="pln"> matrix</span><span class="pun">(</span><span class="lit">1</span><span class="pun">:</span><span class="lit">20</span><span class="pun">,</span><span class="pln"> nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">5</span><span class="pun">,</span><span class="pln"> ncol </span><span class="pun">=</span><span class="pln"> </span><span class="lit">4</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">y</span></code></li></ol></pre>
+<p>默认情况下，R 会按列填充矩阵。</p>
+<p>也就是说，<code>1:20</code> 会先填满第 1 列，再填第 2 列。</p>
+<hr>
+<h2 id="h2-4-"><a name="4. 创建带行名和列名的矩阵" class="reference-link"></a><span class="header-link octicon octicon-link"></span>4. 创建带行名和列名的矩阵</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">cells </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">26</span><span class="pun">,</span><span class="pln"> </span><span class="lit">24</span><span class="pun">,</span><span class="pln"> </span><span class="lit">68</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">rnames </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"R1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"R2"</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="pln">cnames </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"C1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"C2"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"></code></li><li class="L5"><code class="lang-r"><span class="pln">mymatrix </span><span class="pun">&lt;-</span><span class="pln"> matrix</span><span class="pun">(</span></code></li><li class="L6"><code class="lang-r"><span class="pln">  cells</span><span class="pun">,</span></code></li><li class="L7"><code class="lang-r"><span class="pln">  nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span></code></li><li class="L8"><code class="lang-r"><span class="pln">  ncol </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span></code></li><li class="L9"><code class="lang-r"><span class="pln">  byrow </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L0"><code class="lang-r"><span class="pln">  dimnames </span><span class="pun">=</span><span class="pln"> list</span><span class="pun">(</span><span class="pln">rnames</span><span class="pun">,</span><span class="pln"> cnames</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"></code></li><li class="L3"><code class="lang-r"><span class="pln">mymatrix</span></code></li></ol></pre>
+<h3 id="h3-4-1-code-byrow-true-code-"><a name="4.1 &lt;code&gt;byrow = TRUE&lt;/code&gt;" class="reference-link"></a><span class="header-link octicon octicon-link"></span>4.1 <code>byrow = TRUE</code></h3><p>表示按行填充：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">     C1 C2</span></code></li><li class="L1"><code class="lang-r"><span class="pln">R1    </span><span class="lit">1</span><span class="pln"> </span><span class="lit">26</span></code></li><li class="L2"><code class="lang-r"><span class="pln">R2   </span><span class="lit">24</span><span class="pln"> </span><span class="lit">68</span></code></li></ol></pre>
+<h3 id="h3-4-2-code-byrow-false-code-"><a name="4.2 &lt;code&gt;byrow = FALSE&lt;/code&gt;" class="reference-link"></a><span class="header-link octicon octicon-link"></span>4.2 <code>byrow = FALSE</code></h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mymatrix </span><span class="pun">&lt;-</span><span class="pln"> matrix</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  cells</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  ncol </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  byrow </span><span class="pun">=</span><span class="pln"> FALSE</span><span class="pun">,</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  dimnames </span><span class="pun">=</span><span class="pln"> list</span><span class="pun">(</span><span class="pln">rnames</span><span class="pun">,</span><span class="pln"> cnames</span><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"><span class="pun">)</span></code></li><li class="L7"><code class="lang-r"></code></li><li class="L8"><code class="lang-r"><span class="pln">mymatrix</span></code></li></ol></pre>
+<p>表示按列填充，这是默认方式：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">     C1 C2</span></code></li><li class="L1"><code class="lang-r"><span class="pln">R1    </span><span class="lit">1</span><span class="pln"> </span><span class="lit">24</span></code></li><li class="L2"><code class="lang-r"><span class="pln">R2   </span><span class="lit">26</span><span class="pln"> </span><span class="lit">68</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-5-"><a name="5. 矩阵索引" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5. 矩阵索引</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x </span><span class="pun">&lt;-</span><span class="pln"> matrix</span><span class="pun">(</span><span class="lit">1</span><span class="pun">:</span><span class="lit">10</span><span class="pun">,</span><span class="pln"> nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">x</span></code></li></ol></pre>
+<p>结果类似：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">     </span><span class="pun">[,</span><span class="lit">1</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">2</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">3</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">4</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">5</span><span class="pun">]</span></code></li><li class="L1"><code class="lang-r"><span class="pun">[</span><span class="lit">1</span><span class="pun">,]</span><span class="pln">    </span><span class="lit">1</span><span class="pln">    </span><span class="lit">3</span><span class="pln">    </span><span class="lit">5</span><span class="pln">    </span><span class="lit">7</span><span class="pln">    </span><span class="lit">9</span></code></li><li class="L2"><code class="lang-r"><span class="pun">[</span><span class="lit">2</span><span class="pun">,]</span><span class="pln">    </span><span class="lit">2</span><span class="pln">    </span><span class="lit">4</span><span class="pln">    </span><span class="lit">6</span><span class="pln">    </span><span class="lit">8</span><span class="pln">   </span><span class="lit">10</span></code></li></ol></pre>
+<h3 id="h3-5-1-"><a name="5.1 取某一列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5.1 取某一列</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x</span><span class="pun">[,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">]</span></code></li></ol></pre>
+<p>表示取第 2 列的所有行。</p>
+<h3 id="h3-5-2-"><a name="5.2 取某一行" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5.2 取某一行</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x</span><span class="pun">[</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="pun">]</span></code></li></ol></pre>
+<p>表示取第 2 行的所有列。</p>
+<h3 id="h3-5-3-"><a name="5.3 取单个元素" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5.3 取单个元素</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x</span><span class="pun">[</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">]</span></code></li></ol></pre>
+<p>表示取第 1 行、第 4 列的元素。</p>
+<h3 id="h3-5-4-"><a name="5.4 取某一行的多个列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5.4 取某一行的多个列</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">x</span><span class="pun">[</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">4</span><span class="pun">,</span><span class="pln"> </span><span class="lit">5</span><span class="pun">)]</span></code></li></ol></pre>
+<p>表示取第 1 行，第 4 和第 5 列的元素。</p>
+<hr>
+<h2 id="h2-6-array"><a name="6. 数组 array" class="reference-link"></a><span class="header-link octicon octicon-link"></span>6. 数组 array</h2><p>数组可以看作是多维矩阵。</p>
+<p>矩阵是二维数组，而 array 可以有三维、四维甚至更高维。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">dim1 </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"A1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"A2"</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">dim2 </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"B1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"B2"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"B3"</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">dim3 </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"C1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"C2"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"C3"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"C4"</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"></code></li><li class="L4"><code class="lang-r"><span class="pln">z </span><span class="pun">&lt;-</span><span class="pln"> array</span><span class="pun">(</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  </span><span class="lit">1</span><span class="pun">:</span><span class="lit">24</span><span class="pun">,</span></code></li><li class="L6"><code class="lang-r"><span class="pln">  c</span><span class="pun">(</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">),</span></code></li><li class="L7"><code class="lang-r"><span class="pln">  dimnames </span><span class="pun">=</span><span class="pln"> list</span><span class="pun">(</span><span class="pln">dim1</span><span class="pun">,</span><span class="pln"> dim2</span><span class="pun">,</span><span class="pln"> dim3</span><span class="pun">)</span></code></li><li class="L8"><code class="lang-r"><span class="pun">)</span></code></li><li class="L9"><code class="lang-r"></code></li><li class="L0"><code class="lang-r"><span class="pln">z</span></code></li></ol></pre>
+<p>这里的维度是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">c</span><span class="pun">(</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">)</span></code></li></ol></pre>
+<p>含义是：</p>
+<ul>
+<li>第 1 维有 2 个元素</li><li>第 2 维有 3 个元素</li><li>第 3 维有 4 个元素</li></ul>
+<p>总元素个数为：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="lit">2</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="lit">3</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="lit">4</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="lit">24</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-7-data-frame"><a name="7. 数据框 data.frame" class="reference-link"></a><span class="header-link octicon octicon-link"></span>7. 数据框 data.frame</h2><p>数据框是 R 中非常常用的数据结构。</p>
+<p>它类似于 Excel 表格：</p>
+<ul>
+<li>每一列是一个变量</li><li>每一行是一个观测</li><li>不同列可以有不同的数据类型</li><li>每一列长度必须相同</li></ul>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientID </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">age </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">25</span><span class="pun">,</span><span class="pln"> </span><span class="lit">34</span><span class="pun">,</span><span class="pln"> </span><span class="lit">28</span><span class="pun">,</span><span class="pln"> </span><span class="lit">52</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">diabetes </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Type1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type2"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type1"</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="pln">status </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Poor"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Improved"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Excellent"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Poor"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"></code></li><li class="L5"><code class="lang-r"><span class="pln">patientdata </span><span class="pun">&lt;-</span><span class="pln"> data</span><span class="pun">.</span><span class="pln">frame</span><span class="pun">(</span><span class="pln">patientID</span><span class="pun">,</span><span class="pln"> age</span><span class="pun">,</span><span class="pln"> diabetes</span><span class="pun">,</span><span class="pln"> status</span><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"></code></li><li class="L7"><code class="lang-r"><span class="pln">patientdata</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-8-"><a name="8. 数据框取子集" class="reference-link"></a><span class="header-link octicon octicon-link"></span>8. 数据框取子集</h2><h3 id="h3-8-1-"><a name="8.1 取前两列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>8.1 取前两列</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata</span><span class="pun">[</span><span class="lit">1</span><span class="pun">:</span><span class="lit">2</span><span class="pun">]</span></code></li></ol></pre>
+<p>注意：这里取的是第 1 列和第 2 列，不是第 1 行和第 2 行。</p>
+<h3 id="h3-8-2-"><a name="8.2 根据列名取列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>8.2 根据列名取列</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata</span><span class="pun">[</span><span class="pln">c</span><span class="pun">(</span><span class="str">"diabetes"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"status"</span><span class="pun">)]</span></code></li></ol></pre>
+<h3 id="h3-8-3-code-code-"><a name="8.3 使用 &lt;code&gt;$&lt;/code&gt; 取某一列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>8.3 使用 <code>$</code> 取某一列</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata$age</span></code></li></ol></pre>
+<p><code>$</code> 是访问数据框中某一列的常用方式。</p>
+<hr>
+<h2 id="h2-9-table"><a name="9. 交叉表 table" class="reference-link"></a><span class="header-link octicon octicon-link"></span>9. 交叉表 table</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">table</span><span class="pun">(</span><span class="pln">patientdata$diabetes</span><span class="pun">,</span><span class="pln"> patientdata$status</span><span class="pun">)</span></code></li></ol></pre>
+<p>用于统计两个分类变量的组合频数。</p>
+<p>例如：</p>
+<ul>
+<li>不同糖尿病类型</li><li>不同病情状态</li></ul>
+<p>交叉表常用于查看分类变量之间的关系。</p>
+<hr>
+<h2 id="h2-10-mtcars"><a name="10. 使用内置数据集 mtcars" class="reference-link"></a><span class="header-link octicon octicon-link"></span>10. 使用内置数据集 mtcars</h2><p>R 自带很多示例数据集，例如 <code>mtcars</code>。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>summary()</code> 会给出变量的概要统计信息，包括：</p>
+<ul>
+<li>最小值</li><li>第一四分位数</li><li>中位数</li><li>平均值</li><li>第三四分位数</li><li>最大值</li></ul>
+<hr>
+<h2 id="h2-11-"><a name="11. 绘图基础" class="reference-link"></a><span class="header-link octicon octicon-link"></span>11. 绘图基础</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">plot</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">,</span><span class="pln"> mtcars$disp</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">plot</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">,</span><span class="pln"> mtcars$wt</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>plot(x, y)</code> 用于绘制散点图。</p>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">plot</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">,</span><span class="pln"> mtcars$disp</span><span class="pun">)</span></code></li></ol></pre>
+<p>表示：</p>
+<ul>
+<li>横轴：<code>mpg</code></li><li>纵轴：<code>disp</code></li></ul>
+<hr>
+<h2 id="h2-12-with-"><a name="12. with() 函数" class="reference-link"></a><span class="header-link octicon octicon-link"></span>12. with() 函数</h2><p>当变量都在同一个数据框中时，可以使用 <code>with()</code> 简化代码。</p>
+<p>不使用 <code>with()</code>：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">plot</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">,</span><span class="pln"> mtcars$disp</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">plot</span><span class="pun">(</span><span class="pln">mtcars$mpg</span><span class="pun">,</span><span class="pln"> mtcars$wt</span><span class="pun">)</span></code></li></ol></pre>
+<p>使用 <code>with()</code>：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="kwd">with</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">,</span><span class="pln"> </span><span class="pun">{</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  summary</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  plot</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">,</span><span class="pln"> disp</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  plot</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">,</span><span class="pln"> wt</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">})</span></code></li></ol></pre>
+<p>在 <code>with(mtcars, {...})</code> 内部，可以直接使用列名。</p>
+<hr>
+<h2 id="h2-13-with-"><a name="13. with() 中对象的作用域" class="reference-link"></a><span class="header-link octicon octicon-link"></span>13. with() 中对象的作用域</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="kwd">with</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">,</span><span class="pln"> </span><span class="pun">{</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  stats </span><span class="pun">&lt;-</span><span class="pln"> summary</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  stats</span></code></li><li class="L3"><code class="lang-r"><span class="pun">})</span></code></li><li class="L4"><code class="lang-r"></code></li><li class="L5"><code class="lang-r"><span class="pln">stats</span></code></li></ol></pre>
+<p>这里 <code>stats</code> 是在 <code>with()</code> 内部创建的，默认不会保存在外部环境中。</p>
+<p>因此，在外部直接运行：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">stats</span></code></li></ol></pre>
+<p>可能会报错：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="kwd">object</span><span class="pln"> </span><span class="str">'stats'</span><span class="pln"> </span><span class="kwd">not</span><span class="pln"> found</span></code></li></ol></pre>
+<p>如果希望把对象保存到外部环境，可以使用 <code>&lt;&lt;-</code>：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="kwd">with</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">,</span><span class="pln"> </span><span class="pun">{</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  keepstats </span><span class="pun">&lt;&lt;-</span><span class="pln"> summary</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pun">})</span></code></li><li class="L3"><code class="lang-r"></code></li><li class="L4"><code class="lang-r"><span class="pln">keepstats</span></code></li></ol></pre>
+<h3 id="h3-u6CE8u610F"><a name="注意" class="reference-link"></a><span class="header-link octicon octicon-link"></span>注意</h3><p><code>&lt;&lt;-</code> 是超赋值符号，会把对象赋值到外部环境。</p>
+<p>初学者不建议频繁使用 <code>&lt;&lt;-</code>，因为它可能让代码变得不容易追踪。</p>
+<p>更推荐这样写：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">stats </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="kwd">with</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">,</span><span class="pln"> summary</span><span class="pun">(</span><span class="pln">mpg</span><span class="pun">))</span></code></li><li class="L1"><code class="lang-r"><span class="pln">stats</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-14-"><a name="14. 设置数据框行名" class="reference-link"></a><span class="header-link octicon octicon-link"></span>14. 设置数据框行名</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata </span><span class="pun">&lt;-</span><span class="pln"> data</span><span class="pun">.</span><span class="pln">frame</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  patientID</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  age</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  diabetes</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  status</span><span class="pun">,</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  row</span><span class="pun">.</span><span class="pln">names </span><span class="pun">=</span><span class="pln"> patientID</span></code></li><li class="L6"><code class="lang-r"><span class="pun">)</span></code></li><li class="L7"><code class="lang-r"></code></li><li class="L8"><code class="lang-r"><span class="pln">patientdata</span></code></li></ol></pre>
+<p>这里使用 <code>patientID</code> 作为行名。</p>
+<p>行名可以帮助标识每一行，但在现代 R 数据分析中，更推荐把 ID 保留为普通列，而不是行名。</p>
+<hr>
+<h2 id="h2-15-factor"><a name="15. 因子 factor" class="reference-link"></a><span class="header-link octicon octicon-link"></span>15. 因子 factor</h2><p>因子用于表示分类变量。</p>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">diabetes </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Type1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type2"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type1"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Type1"</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">diabetes </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span><span class="pln">diabetes</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>diabetes</code> 是无序分类变量。</p>
+<hr>
+<h2 id="h2-16-ordered-factor"><a name="16. 有序因子 ordered factor" class="reference-link"></a><span class="header-link octicon octicon-link"></span>16. 有序因子 ordered factor</h2><p>有些分类变量是有顺序的，例如病情状态：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">status </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Poor"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Improved"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Excellent"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Poor"</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">status </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  status</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  ordered </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Poor"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Improved"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Excellent"</span><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>这里表示：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="typ">Poor</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> </span><span class="typ">Improved</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> </span><span class="typ">Excellent</span></code></li></ol></pre>
+<p>适用于有等级关系的变量。</p>
+<hr>
+<h2 id="h2-17-"><a name="17. 给数值编码添加标签" class="reference-link"></a><span class="header-link octicon octicon-link"></span>17. 给数值编码添加标签</h2><p>例如性别变量可能原本是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li></ol></pre>
+<p>可以转换为因子：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  sex</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">),</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  labels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Male"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Female"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<h3 id="h3-u6CE8u610F"><a name="注意" class="reference-link"></a><span class="header-link octicon octicon-link"></span>注意</h3><p>在原代码中有一段：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  sex</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">),</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  labels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Male"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Female"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>但在这段代码之前并没有创建 <code>sex</code> 对象，所以会报错。</p>
+<p>应先定义：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li></ol></pre>
+<p>再进行因子转换。</p>
+<hr>
+<h2 id="h2-18-"><a name="18. 查看数据结构" class="reference-link"></a><span class="header-link octicon octicon-link"></span>18. 查看数据结构</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">patientdata</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>str()</code> 用于查看对象结构。</p>
+<p>它可以显示：</p>
+<ul>
+<li>数据框有多少行、多少列</li><li>每一列的变量类型</li><li>每一列的部分数据</li></ul>
+<hr>
+<h2 id="h2-19-"><a name="19. 查看数据摘要" class="reference-link"></a><span class="header-link octicon octicon-link"></span>19. 查看数据摘要</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">patientdata</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>summary()</code> 会根据变量类型给出不同结果：</p>
+<table data-extentions-extra-tablecapture-id="495174">
+<thead>
+<tr>
+<th>变量类型</th>
+<th>summary 结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数值型</td>
+<td>最小值、最大值、均值、中位数等</td>
+</tr>
+<tr>
+<td>因子型</td>
+<td>各类别频数</td>
+</tr>
+<tr>
+<td>字符型</td>
+<td>简单长度和类型信息</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="h2-20-list"><a name="20. 列表 list" class="reference-link"></a><span class="header-link octicon octicon-link"></span>20. 列表 list</h2><p>列表可以存放不同类型的对象。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">g </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">"My First List"</span></code></li><li class="L1"><code class="lang-r"><span class="pln">h </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">25</span><span class="pun">,</span><span class="pln"> </span><span class="lit">26</span><span class="pun">,</span><span class="pln"> </span><span class="lit">18</span><span class="pun">,</span><span class="pln"> </span><span class="lit">39</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">j </span><span class="pun">&lt;-</span><span class="pln"> matrix</span><span class="pun">(</span><span class="lit">1</span><span class="pun">:</span><span class="lit">10</span><span class="pun">,</span><span class="pln"> nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">5</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="pln">k </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"one"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"two"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"three"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"></code></li><li class="L5"><code class="lang-r"><span class="pln">mylist </span><span class="pun">&lt;-</span><span class="pln"> list</span><span class="pun">(</span></code></li><li class="L6"><code class="lang-r"><span class="pln">  title </span><span class="pun">=</span><span class="pln"> g</span><span class="pun">,</span></code></li><li class="L7"><code class="lang-r"><span class="pln">  ages </span><span class="pun">=</span><span class="pln"> h</span><span class="pun">,</span></code></li><li class="L8"><code class="lang-r"><span class="pln">  j</span><span class="pun">,</span></code></li><li class="L9"><code class="lang-r"><span class="pln">  k</span></code></li><li class="L0"><code class="lang-r"><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">mylist</span></code></li></ol></pre>
+<p>列表中可以包含：</p>
+<ul>
+<li>字符串</li><li>向量</li><li>矩阵</li><li>数据框</li><li>其他列表</li></ul>
+<hr>
+<h2 id="h2-21-"><a name="21. 访问列表元素" class="reference-link"></a><span class="header-link octicon octicon-link"></span>21. 访问列表元素</h2><h3 id="h3-21-1-"><a name="21.1 用位置访问" class="reference-link"></a><span class="header-link octicon octicon-link"></span>21.1 用位置访问</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mylist</span><span class="pun">[[</span><span class="lit">2</span><span class="pun">]]</span></code></li></ol></pre>
+<p>表示取列表中的第 2 个元素。</p>
+<h3 id="h3-21-2-"><a name="21.2 用名称访问" class="reference-link"></a><span class="header-link octicon octicon-link"></span>21.2 用名称访问</h3><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mylist</span><span class="pun">[[</span><span class="str">"ages"</span><span class="pun">]]</span></code></li></ol></pre>
+<p>也可以写成：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mylist$ages</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-22-code-code-code-code-"><a name="22. &lt;code&gt;[]&lt;/code&gt; 和 &lt;code&gt;[[]]&lt;/code&gt; 的区别" class="reference-link"></a><span class="header-link octicon octicon-link"></span>22. <code>[]</code> 和 <code>[[]]</code> 的区别</h2><p>这是 R 初学者容易混淆的地方。</p>
+<table data-extentions-extra-tablecapture-id="566813">
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mylist[2]</code></td>
+<td>返回一个子列表</td>
+</tr>
+<tr>
+<td><code>mylist[[2]]</code></td>
+<td>返回列表中真正的第 2 个元素</td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mylist</span><span class="pun">[</span><span class="lit">2</span><span class="pun">]</span></code></li></ol></pre>
+<p>返回的仍然是 list。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mylist</span><span class="pun">[[</span><span class="lit">2</span><span class="pun">]]</span></code></li></ol></pre>
+<p>返回的是 <code>ages</code> 对应的向量。</p>
+<hr>
+<h2 id="h2-23-tibble"><a name="23. tibble" class="reference-link"></a><span class="header-link octicon octicon-link"></span>23. tibble</h2><p><code>tibble</code> 是 tidyverse 中常用的数据框形式。</p>
+<p>安装：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">install</span><span class="pun">.</span><span class="pln">packages</span><span class="pun">(</span><span class="str">"tibble"</span><span class="pun">)</span></code></li></ol></pre>
+<p>加载：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">tibble</span><span class="pun">)</span></code></li></ol></pre>
+<p>将普通数据框转换为 tibble：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mtcars </span><span class="pun">&lt;-</span><span class="pln"> as_tibble</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">mtcars</span></code></li></ol></pre>
+<p>tibble 相比 data.frame 的特点：</p>
+<ul>
+<li>打印更友好</li><li>不会一次性显示过多行和列</li><li>子集操作更稳定</li><li>更适合 tidyverse 工作流</li></ul>
+<hr>
+<h2 id="h2-24-tibble-"><a name="24. tibble 中取列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>24. tibble 中取列</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mtcars</span><span class="pun">[,</span><span class="pln"> </span><span class="str">"mpg"</span><span class="pun">]</span></code></li></ol></pre>
+<p>在 tibble 中，这通常返回 tibble，而不是向量。</p>
+<p>也可以明确写：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mtcars</span><span class="pun">[,</span><span class="pln"> </span><span class="str">"mpg"</span><span class="pun">,</span><span class="pln"> drop </span><span class="pun">=</span><span class="pln"> FALSE</span><span class="pun">]</span></code></li></ol></pre>
+<p>如果想取出向量，可以使用：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mtcars$mpg</span></code></li></ol></pre>
+<p>或：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mtcars</span><span class="pun">[[</span><span class="str">"mpg"</span><span class="pun">]]</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-25-"><a name="25. 把行名转换为普通列" class="reference-link"></a><span class="header-link octicon octicon-link"></span>25. 把行名转换为普通列</h2><p>传统 data.frame 可以有行名，例如 <code>mtcars</code> 原本的车型名称存在行名中。</p>
+<p>可以使用：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">tibble</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">mtcars_with_names </span><span class="pun">&lt;-</span><span class="pln"> rownames_to_column</span><span class="pun">(</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  mtcars</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  </span><span class="kwd">var</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="str">"carname"</span></code></li><li class="L5"><code class="lang-r"><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"></code></li><li class="L7"><code class="lang-r"><span class="pln">mtcars_with_names </span><span class="pun">&lt;-</span><span class="pln"> as_tibble</span><span class="pun">(</span><span class="pln">mtcars_with_names</span><span class="pun">)</span></code></li><li class="L8"><code class="lang-r"><span class="pln">mtcars_with_names</span></code></li></ol></pre>
+<h3 id="h3-u6CE8u610F"><a name="注意" class="reference-link"></a><span class="header-link octicon octicon-link"></span>注意</h3><p>如果已经把 <code>mtcars</code> 转换成 tibble，原来的行名可能会丢失。</p>
+<p>更稳妥的写法是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">data</span><span class="pun">(</span><span class="pln">mtcars</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">mtcars_with_names </span><span class="pun">&lt;-</span><span class="pln"> rownames_to_column</span><span class="pun">(</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  mtcars</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  </span><span class="kwd">var</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="str">"carname"</span></code></li><li class="L5"><code class="lang-r"><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"></code></li><li class="L7"><code class="lang-r"><span class="pln">mtcars_with_names </span><span class="pun">&lt;-</span><span class="pln"> as_tibble</span><span class="pun">(</span><span class="pln">mtcars_with_names</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-26-"><a name="26. 手动创建空数据框" class="reference-link"></a><span class="header-link octicon octicon-link"></span>26. 手动创建空数据框</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydata </span><span class="pun">&lt;-</span><span class="pln"> data</span><span class="pun">.</span><span class="pln">frame</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  age </span><span class="pun">=</span><span class="pln"> numeric</span><span class="pun">(</span><span class="lit">0</span><span class="pun">),</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  gender </span><span class="pun">=</span><span class="pln"> character</span><span class="pun">(</span><span class="lit">0</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>这里创建了一个空数据框：</p>
+<ul>
+<li><code>age</code> 是数值型列</li><li><code>gender</code> 是字符型列</li></ul>
+<hr>
+<h2 id="h2-27-edit-fix-"><a name="27. edit() 和 fix()" class="reference-link"></a><span class="header-link octicon octicon-link"></span>27. edit() 和 fix()</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydata </span><span class="pun">&lt;-</span><span class="pln"> edit</span><span class="pun">(</span><span class="pln">mydata</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">fix</span><span class="pun">(</span><span class="pln">mydata</span><span class="pun">)</span></code></li></ol></pre>
+<p>这两个函数可以打开交互式数据编辑器。</p>
+<h3 id="h3-u6CE8u610F"><a name="注意" class="reference-link"></a><span class="header-link octicon octicon-link"></span>注意</h3><p>这类函数依赖图形界面环境。</p>
+<p>在 RStudio 中可能可以使用，但在某些终端或服务器环境中可能无法正常打开。</p>
+<hr>
+<h2 id="h2-28-"><a name="28. 从文本读取数据" class="reference-link"></a><span class="header-link octicon octicon-link"></span>28. 从文本读取数据</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydatatxt </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">"</span></code></li><li class="L1"><code class="lang-r"><span class="str">age gender weight</span></code></li><li class="L2"><code class="lang-r"><span class="str">25 m 166</span></code></li><li class="L3"><code class="lang-r"><span class="str">30 f 115</span></code></li><li class="L4"><code class="lang-r"><span class="str">18 f 120</span></code></li><li class="L5"><code class="lang-r"><span class="str">"</span></code></li><li class="L6"><code class="lang-r"></code></li><li class="L7"><code class="lang-r"><span class="pln">mydata </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L8"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L9"><code class="lang-r"><span class="pln">  text </span><span class="pun">=</span><span class="pln"> mydatatxt</span></code></li><li class="L0"><code class="lang-r"><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">mydata</span></code></li></ol></pre>
+<p>这里直接从字符串读取表格数据。</p>
+<p>参数说明：</p>
+<table data-extentions-extra-tablecapture-id="4407">
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header = TRUE</code></td>
+<td>第一行是变量名</td>
+</tr>
+<tr>
+<td><code>text = mydatatxt</code></td>
+<td>数据来自文本字符串</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="h2-29-read-table-"><a name="29. read.table() 的一般形式" class="reference-link"></a><span class="header-link octicon octicon-link"></span>29. read.table() 的一般形式</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydataframe </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span><span class="pln">file</span><span class="pun">,</span><span class="pln"> options</span><span class="pun">)</span></code></li></ol></pre>
+<p>这只是一个模板，不是可以直接运行的完整代码。</p>
+<p>实际使用时需要写成：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydataframe </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"filename.txt"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span></code></li><li class="L3"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>或：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydataframe </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"data.csv"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  sep </span><span class="pun">=</span><span class="pln"> </span><span class="str">","</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-30-"><a name="30. 查看当前工作目录" class="reference-link"></a><span class="header-link octicon octicon-link"></span>30. 查看当前工作目录</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">getwd</span><span class="pun">()</span></code></li></ol></pre>
+<p><code>getwd()</code> 用于查看当前工作目录。</p>
+<p>当你读取文件或写入文件时，如果只写文件名，R 会默认在当前工作目录中查找或保存文件。</p>
+<hr>
+<h2 id="h2-31-csv-"><a name="31. 写入 CSV 文件" class="reference-link"></a><span class="header-link octicon octicon-link"></span>31. 写入 CSV 文件</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">studentgrades_text </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">'StudentID,First,Last,Math,Science,Social Studies</span></code></li><li class="L1"><code class="lang-r"><span class="str">011,Bob,Smith,90,80,67</span></code></li><li class="L2"><code class="lang-r"><span class="str">012,Jane,Weary,75,,80</span></code></li><li class="L3"><code class="lang-r"><span class="str">010,Dan,"Thornton, III",65,75,70</span></code></li><li class="L4"><code class="lang-r"><span class="str">040,Mary,"O\'Leary",90,95,92'</span></code></li><li class="L5"><code class="lang-r"></code></li><li class="L6"><code class="lang-r"><span class="pln">writeLines</span><span class="pun">(</span><span class="pln">studentgrades_text</span><span class="pun">,</span><span class="pln"> </span><span class="str">"studentgrades.csv"</span><span class="pun">)</span></code></li></ol></pre>
+<p>这段代码会在当前工作目录下创建一个名为：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">studentgrades</span><span class="pun">.</span><span class="pln">csv</span></code></li></ol></pre>
+<p>的文件。</p>
+<p>检查文件是否存在：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">file</span><span class="pun">.</span><span class="pln">exists</span><span class="pun">(</span><span class="str">"studentgrades.csv"</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-32-read-table-csv-"><a name="32. 使用 read.table() 读取 CSV 文件" class="reference-link"></a><span class="header-link octicon octicon-link"></span>32. 使用 read.table() 读取 CSV 文件</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">grades </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"studentgrades.csv"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  row</span><span class="pun">.</span><span class="pln">names </span><span class="pun">=</span><span class="pln"> </span><span class="str">"StudentID"</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  sep </span><span class="pun">=</span><span class="pln"> </span><span class="str">","</span></code></li><li class="L5"><code class="lang-r"><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"></code></li><li class="L7"><code class="lang-r"><span class="pln">grades</span></code></li></ol></pre>
+<p>参数说明：</p>
+<table data-extentions-extra-tablecapture-id="431628">
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"studentgrades.csv"</code></td>
+<td>文件名</td>
+</tr>
+<tr>
+<td><code>header = TRUE</code></td>
+<td>第一行是列名</td>
+</tr>
+<tr>
+<td><code>row.names = "StudentID"</code></td>
+<td>使用 StudentID 作为行名</td>
+</tr>
+<tr>
+<td><code>sep = ","</code></td>
+<td>文件以逗号分隔</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="h2-33-"><a name="33. 查看读取后的数据结构" class="reference-link"></a><span class="header-link octicon octicon-link"></span>33. 查看读取后的数据结构</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">grades</span><span class="pun">)</span></code></li></ol></pre>
+<p><code>str()</code> 可以检查每一列是否被正确读取成期望的数据类型。</p>
+<hr>
+<h2 id="h2-34-colclasses-"><a name="34. 使用 colClasses 指定列类型" class="reference-link"></a><span class="header-link octicon octicon-link"></span>34. 使用 colClasses 指定列类型</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">grades </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"studentgrades.csv"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  row</span><span class="pun">.</span><span class="pln">names </span><span class="pun">=</span><span class="pln"> </span><span class="str">"StudentID"</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  sep </span><span class="pun">=</span><span class="pln"> </span><span class="str">","</span><span class="pun">,</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  colClasses </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span></code></li><li class="L6"><code class="lang-r"><span class="pln">    </span><span class="str">"character"</span><span class="pun">,</span></code></li><li class="L7"><code class="lang-r"><span class="pln">    </span><span class="str">"character"</span><span class="pun">,</span></code></li><li class="L8"><code class="lang-r"><span class="pln">    </span><span class="str">"numeric"</span><span class="pun">,</span></code></li><li class="L9"><code class="lang-r"><span class="pln">    </span><span class="str">"numeric"</span><span class="pun">,</span></code></li><li class="L0"><code class="lang-r"><span class="pln">    </span><span class="str">"numeric"</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"></code></li><li class="L4"><code class="lang-r"><span class="pln">grades</span></code></li><li class="L5"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">grades</span><span class="pun">)</span></code></li></ol></pre>
+<p>这里指定各列的数据类型。</p>
+<p>由于 <code>StudentID</code> 被用作行名，所以 <code>colClasses</code> 对剩余列生效。</p>
+<p>剩余列是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="typ">First</span></code></li><li class="L1"><code class="lang-r"><span class="typ">Last</span></code></li><li class="L2"><code class="lang-r"><span class="typ">Math</span></code></li><li class="L3"><code class="lang-r"><span class="typ">Science</span></code></li><li class="L4"><code class="lang-r"><span class="typ">Social</span><span class="pun">.</span><span class="typ">Studies</span></code></li></ol></pre>
+<p>对应类型是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">character</span></code></li><li class="L1"><code class="lang-r"><span class="pln">character</span></code></li><li class="L2"><code class="lang-r"><span class="pln">numeric</span></code></li><li class="L3"><code class="lang-r"><span class="pln">numeric</span></code></li><li class="L4"><code class="lang-r"><span class="pln">numeric</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-35-"><a name="35. 查看帮助文档" class="reference-link"></a><span class="header-link octicon octicon-link"></span>35. 查看帮助文档</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">help</span><span class="pun">(</span><span class="pln">read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">)</span></code></li></ol></pre>
+<p>也可以写成：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pun">?</span><span class="pln">read</span><span class="pun">.</span><span class="pln">table</span></code></li></ol></pre>
+<p>用于查看函数说明、参数和示例。</p>
+<hr>
+<h2 id="h2-36-readr-"><a name="36. 使用 readr 读取数据" class="reference-link"></a><span class="header-link octicon octicon-link"></span>36. 使用 readr 读取数据</h2><p>安装：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">install</span><span class="pun">.</span><span class="pln">packages</span><span class="pun">(</span><span class="str">"readr"</span><span class="pun">)</span></code></li></ol></pre>
+<p>加载：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">readr</span><span class="pun">)</span></code></li></ol></pre>
+<p>不过你给出的代码中使用的是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">grades_csv </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">csv</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"studentgrades.csv"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  row</span><span class="pun">.</span><span class="pln">names </span><span class="pun">=</span><span class="pln"> </span><span class="str">"StudentID"</span></code></li><li class="L3"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p><code>read.csv()</code> 是 base R 自带函数，不需要加载 <code>readr</code>。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">grades_csv</span></code></li><li class="L1"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">grades_csv</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-37-read-table-read-csv-"><a name="37. read.table() 和 read.csv() 的关系" class="reference-link"></a><span class="header-link octicon octicon-link"></span>37. read.table() 和 read.csv() 的关系</h2><p><code>read.csv()</code> 本质上是 <code>read.table()</code> 的简化版本，专门用于读取 CSV 文件。</p>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">read</span><span class="pun">.</span><span class="pln">csv</span><span class="pun">(</span><span class="str">"studentgrades.csv"</span><span class="pun">)</span></code></li></ol></pre>
+<p>大致相当于：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  </span><span class="str">"studentgrades.csv"</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  header </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  sep </span><span class="pun">=</span><span class="pln"> </span><span class="str">","</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-38-excel-"><a name="38. 读取 Excel 文件" class="reference-link"></a><span class="header-link octicon octicon-link"></span>38. 读取 Excel 文件</h2><p>安装：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">install</span><span class="pun">.</span><span class="pln">packages</span><span class="pun">(</span><span class="str">"readxl"</span><span class="pun">)</span></code></li></ol></pre>
+<p>加载：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">readxl</span><span class="pun">)</span></code></li></ol></pre>
+<p>读取 Excel 文件：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">workbook </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">"c:/myworkbook.xlsx"</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">mydataframe </span><span class="pun">&lt;-</span><span class="pln"> read_xlsx</span><span class="pun">(</span><span class="pln">workbook</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">)</span></code></li><li class="L3"><code class="lang-r"></code></li><li class="L4"><code class="lang-r"><span class="pln">mydataframe</span></code></li></ol></pre>
+<p>其中：</p>
+<ul>
+<li><code>workbook</code> 是 Excel 文件路径</li><li><code>1</code> 表示读取第一个工作表</li></ul>
+<p>也可以指定工作表名称：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">mydataframe </span><span class="pun">&lt;-</span><span class="pln"> read_xlsx</span><span class="pun">(</span><span class="pln">workbook</span><span class="pun">,</span><span class="pln"> sheet </span><span class="pun">=</span><span class="pln"> </span><span class="str">"Sheet1"</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-39-"><a name="39. 修改数据框列名" class="reference-link"></a><span class="header-link octicon octicon-link"></span>39. 修改数据框列名</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">names</span><span class="pun">(</span><span class="pln">patientdata</span><span class="pun">)[</span><span class="lit">2</span><span class="pun">]</span><span class="pln"> </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">"Age at hospitalization (in years)"</span></code></li><li class="L1"><code class="lang-r"><span class="pln">patientdata</span></code></li></ol></pre>
+<p><code>names(patientdata)</code> 返回数据框的列名。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">names</span><span class="pun">(</span><span class="pln">patientdata</span><span class="pun">)</span></code></li></ol></pre>
+<p>如果想修改第 2 列列名，可以写：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">names</span><span class="pun">(</span><span class="pln">patientdata</span><span class="pun">)[</span><span class="lit">2</span><span class="pun">]</span><span class="pln"> </span><span class="pun">&lt;-</span><span class="pln"> </span><span class="str">"Age at hospitalization (in years)"</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-40-"><a name="40. 添加新变量" class="reference-link"></a><span class="header-link octicon octicon-link"></span>40. 添加新变量</h2><p>可以用 <code>$</code> 给数据框添加新列。</p>
+<p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata$gender </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li></ol></pre>
+<p>然后可以转换为因子：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata$gender </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  patientdata$gender</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">),</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  labels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"male"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"female"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<h3 id="h3-u6CE8u610F"><a name="注意" class="reference-link"></a><span class="header-link octicon octicon-link"></span>注意</h3><p>原代码中直接写：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata$gender </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  patientdata$gender</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">),</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  labels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"male"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"female"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>但如果 <code>patientdata</code> 中还没有 <code>gender</code> 这一列，会出错或得到不符合预期的结果。</p>
+<p>建议先创建：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata$gender </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li></ol></pre>
+<p>再转换。</p>
+<hr>
+<h2 id="h2-41-r-"><a name="41. 保存 R 命令历史" class="reference-link"></a><span class="header-link octicon octicon-link"></span>41. 保存 R 命令历史</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">savehistory</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  file </span><span class="pun">=</span><span class="pln"> paste0</span><span class="pun">(</span></code></li><li class="L2"><code class="lang-r"><span class="pln">    </span><span class="str">"Lijiaxuan week1_R_history_"</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">    format</span><span class="pun">(</span><span class="typ">Sys</span><span class="pun">.</span><span class="pln">time</span><span class="pun">(),</span><span class="pln"> </span><span class="str">"%Y%m%d_%H%M%S"</span><span class="pun">),</span></code></li><li class="L4"><code class="lang-r"><span class="pln">    </span><span class="str">".Rhistory"</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  </span><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>这段代码会把当前 R 会话中的命令历史保存到文件中。</p>
+<p>文件名中包含当前时间，例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="typ">Lijiaxuan</span><span class="pln"> week1_R_history_20260516_153045</span><span class="pun">.</span><span class="typ">Rhistory</span></code></li></ol></pre>
+<p>其中：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="typ">Sys</span><span class="pun">.</span><span class="pln">time</span><span class="pun">()</span></code></li></ol></pre>
+<p>获取当前系统时间。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">format</span><span class="pun">(</span><span class="typ">Sys</span><span class="pun">.</span><span class="pln">time</span><span class="pun">(),</span><span class="pln"> </span><span class="str">"%Y%m%d_%H%M%S"</span><span class="pun">)</span></code></li></ol></pre>
+<p>把时间格式化为：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pun">年月日</span><span class="pln">_</span><span class="pun">时分秒</span></code></li></ol></pre>
+<hr>
+<h1 id="h1-u5E38u89C1u6613u9519u70B9u603Bu7ED3"><a name="常见易错点总结" class="reference-link"></a><span class="header-link octicon octicon-link"></span>常见易错点总结</h1><h2 id="h2-1-r-1-"><a name="1. R 的索引从 1 开始" class="reference-link"></a><span class="header-link octicon octicon-link"></span>1. R 的索引从 1 开始</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a</span><span class="pun">[</span><span class="lit">1</span><span class="pun">]</span></code></li></ol></pre>
+<p>表示第一个元素。</p>
+<hr>
+<h2 id="h2-2-"><a name="2. 对象名会被覆盖" class="reference-link"></a><span class="header-link octicon octicon-link"></span>2. 对象名会被覆盖</h2><p>例如：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">a </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">5</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="lit">6</span><span class="pun">,</span><span class="pln"> </span><span class="pun">-</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">4</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">a </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"k"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"j"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"h"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"a"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"c"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"m"</span><span class="pun">)</span></code></li></ol></pre>
+<p>第二次赋值会覆盖第一次的 <code>a</code>。</p>
+<hr>
+<h2 id="h2-3-matrix-"><a name="3. matrix 默认按列填充" class="reference-link"></a><span class="header-link octicon octicon-link"></span>3. matrix 默认按列填充</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">matrix</span><span class="pun">(</span><span class="lit">1</span><span class="pun">:</span><span class="lit">6</span><span class="pun">,</span><span class="pln"> nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li></ol></pre>
+<p>结果是：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">     </span><span class="pun">[,</span><span class="lit">1</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">2</span><span class="pun">]</span><span class="pln"> </span><span class="pun">[,</span><span class="lit">3</span><span class="pun">]</span></code></li><li class="L1"><code class="lang-r"><span class="pun">[</span><span class="lit">1</span><span class="pun">,]</span><span class="pln">    </span><span class="lit">1</span><span class="pln">    </span><span class="lit">3</span><span class="pln">    </span><span class="lit">5</span></code></li><li class="L2"><code class="lang-r"><span class="pun">[</span><span class="lit">2</span><span class="pun">,]</span><span class="pln">    </span><span class="lit">2</span><span class="pln">    </span><span class="lit">4</span><span class="pln">    </span><span class="lit">6</span></code></li></ol></pre>
+<p>如果想按行填充，需要：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">matrix</span><span class="pun">(</span><span class="lit">1</span><span class="pun">:</span><span class="lit">6</span><span class="pun">,</span><span class="pln"> nrow </span><span class="pun">=</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> byrow </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-4-"><a name="4. 数据框取列时注意写法" class="reference-link"></a><span class="header-link octicon octicon-link"></span>4. 数据框取列时注意写法</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata</span><span class="pun">[</span><span class="lit">1</span><span class="pun">:</span><span class="lit">2</span><span class="pun">]</span></code></li></ol></pre>
+<p>取第 1、2 列。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata</span><span class="pun">[</span><span class="lit">1</span><span class="pun">:</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="pun">]</span></code></li></ol></pre>
+<p>取第 1、2 行。</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">patientdata</span><span class="pun">[,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">:</span><span class="lit">2</span><span class="pun">]</span></code></li></ol></pre>
+<p>取第 1、2 列。</p>
+<hr>
+<h2 id="h2-5-levels-"><a name="5. 因子 levels 的顺序很重要" class="reference-link"></a><span class="header-link octicon octicon-link"></span>5. 因子 levels 的顺序很重要</h2><p>对于有序因子：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">status </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  status</span><span class="pun">,</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  ordered </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Poor"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Improved"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Excellent"</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li></ol></pre>
+<p>顺序表示：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="typ">Poor</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> </span><span class="typ">Improved</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> </span><span class="typ">Excellent</span></code></li></ol></pre>
+<p>如果顺序写错，后续分析结果可能会受影响。</p>
+<hr>
+<h2 id="h2-6-"><a name="6. 使用变量前必须先创建变量" class="reference-link"></a><span class="header-link octicon octicon-link"></span>6. 使用变量前必须先创建变量</h2><p>下面这段会出错：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span><span class="pln">sex</span><span class="pun">)</span></code></li></ol></pre>
+<p>如果之前没有定义 <code>sex</code>。</p>
+<p>应先写：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">sex </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span><span class="pln">sex</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2-7-install-packages-"><a name="7. install.packages() 通常只需要运行一次" class="reference-link"></a><span class="header-link octicon octicon-link"></span>7. install.packages() 通常只需要运行一次</h2><p>安装包：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">install</span><span class="pun">.</span><span class="pln">packages</span><span class="pun">(</span><span class="str">"tibble"</span><span class="pun">)</span></code></li></ol></pre>
+<p>加载包：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">tibble</span><span class="pun">)</span></code></li></ol></pre>
+<p>通常每次打开新的 R 会话，只需要重新运行：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">library</span><span class="pun">(</span><span class="pln">tibble</span><span class="pun">)</span></code></li></ol></pre>
+<p>不需要每次都重新安装。</p>
+<hr>
+<h2 id="h2-8-"><a name="8. 读取文件时要注意工作目录" class="reference-link"></a><span class="header-link octicon octicon-link"></span>8. 读取文件时要注意工作目录</h2><p>查看当前工作目录：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">getwd</span><span class="pun">()</span></code></li></ol></pre>
+<p>如果文件不在当前工作目录，需要提供完整路径：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">read</span><span class="pun">.</span><span class="pln">csv</span><span class="pun">(</span><span class="str">"C:/Users/YourName/Desktop/studentgrades.csv"</span><span class="pun">)</span></code></li></ol></pre>
+<p>或者先设置工作目录：</p>
+<pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">setwd</span><span class="pun">(</span><span class="str">"C:/Users/YourName/Desktop"</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h1 id="h1-u672Cu7AE0u6838u5FC3u77E5u8BC6u6846u67B6"><a name="本章核心知识框架" class="reference-link"></a><span class="header-link octicon octicon-link"></span>本章核心知识框架</h1><h2 id="h2-r-"><a name="R 中常见数据结构" class="reference-link"></a><span class="header-link octicon octicon-link"></span>R 中常见数据结构</h2><table data-extentions-extra-tablecapture-id="514507">
+<thead>
+<tr>
+<th>数据结构</th>
+<th style="text-align:right">维度</th>
+<th>是否允许不同类型</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vector</td>
+<td style="text-align:right">一维</td>
+<td>否</td>
+<td>存储一组同类型数据</td>
+</tr>
+<tr>
+<td>matrix</td>
+<td style="text-align:right">二维</td>
+<td>否</td>
+<td>数值矩阵、数学计算</td>
+</tr>
+<tr>
+<td>array</td>
+<td style="text-align:right">多维</td>
+<td>否</td>
+<td>多维数据</td>
+</tr>
+<tr>
+<td>data.frame</td>
+<td style="text-align:right">二维</td>
+<td>是</td>
+<td>表格数据、统计分析</td>
+</tr>
+<tr>
+<td>factor</td>
+<td style="text-align:right">一维</td>
+<td>分类变量</td>
+<td>分组、类别分析</td>
+</tr>
+<tr>
+<td>list</td>
+<td style="text-align:right">可嵌套</td>
+<td>是</td>
+<td>存储复杂对象</td>
+</tr>
+<tr>
+<td>tibble</td>
+<td style="text-align:right">二维</td>
+<td>是</td>
+<td>tidyverse 风格数据框</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="h1-u5EFAu8BAEu7EC3u4E60"><a name="建议练习" class="reference-link"></a><span class="header-link octicon octicon-link"></span>建议练习</h1><h2 id="h2--1-"><a name="练习 1：创建向量" class="reference-link"></a><span class="header-link octicon octicon-link"></span>练习 1：创建向量</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">height </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">170</span><span class="pun">,</span><span class="pln"> </span><span class="lit">165</span><span class="pun">,</span><span class="pln"> </span><span class="lit">180</span><span class="pun">,</span><span class="pln"> </span><span class="lit">175</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">weight </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">65</span><span class="pun">,</span><span class="pln"> </span><span class="lit">55</span><span class="pun">,</span><span class="pln"> </span><span class="lit">80</span><span class="pun">,</span><span class="pln"> </span><span class="lit">70</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"></code></li><li class="L3"><code class="lang-r"><span class="pln">height</span></code></li><li class="L4"><code class="lang-r"><span class="pln">weight</span></code></li></ol></pre>
+<hr>
+<h2 id="h2--2-"><a name="练习 2：创建数据框" class="reference-link"></a><span class="header-link octicon octicon-link"></span>练习 2：创建数据框</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">students </span><span class="pun">&lt;-</span><span class="pln"> data</span><span class="pun">.</span><span class="pln">frame</span><span class="pun">(</span></code></li><li class="L1"><code class="lang-r"><span class="pln">  id </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="lit">3</span><span class="pun">),</span></code></li><li class="L2"><code class="lang-r"><span class="pln">  name </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"Tom"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Mary"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"Jack"</span><span class="pun">),</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  score </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="lit">85</span><span class="pun">,</span><span class="pln"> </span><span class="lit">92</span><span class="pun">,</span><span class="pln"> </span><span class="lit">78</span><span class="pun">)</span></code></li><li class="L4"><code class="lang-r"><span class="pun">)</span></code></li><li class="L5"><code class="lang-r"></code></li><li class="L6"><code class="lang-r"><span class="pln">students</span></code></li></ol></pre>
+<hr>
+<h2 id="h2--3-"><a name="练习 3：查看数据结构" class="reference-link"></a><span class="header-link octicon octicon-link"></span>练习 3：查看数据结构</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">students</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">students</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2--4-"><a name="练习 4：添加因子变量" class="reference-link"></a><span class="header-link octicon octicon-link"></span>练习 4：添加因子变量</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">students$grade </span><span class="pun">&lt;-</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"B"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"A"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"C"</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"></code></li><li class="L2"><code class="lang-r"><span class="pln">students$grade </span><span class="pun">&lt;-</span><span class="pln"> factor</span><span class="pun">(</span></code></li><li class="L3"><code class="lang-r"><span class="pln">  students$grade</span><span class="pun">,</span></code></li><li class="L4"><code class="lang-r"><span class="pln">  ordered </span><span class="pun">=</span><span class="pln"> TRUE</span><span class="pun">,</span></code></li><li class="L5"><code class="lang-r"><span class="pln">  levels </span><span class="pun">=</span><span class="pln"> c</span><span class="pun">(</span><span class="str">"C"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"B"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"A"</span><span class="pun">)</span></code></li><li class="L6"><code class="lang-r"><span class="pun">)</span></code></li><li class="L7"><code class="lang-r"></code></li><li class="L8"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">students</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h2 id="h2--5-csv-"><a name="练习 5：读取 CSV 文件" class="reference-link"></a><span class="header-link octicon octicon-link"></span>练习 5：读取 CSV 文件</h2><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">grades </span><span class="pun">&lt;-</span><span class="pln"> read</span><span class="pun">.</span><span class="pln">csv</span><span class="pun">(</span><span class="str">"studentgrades.csv"</span><span class="pun">)</span></code></li><li class="L1"><code class="lang-r"><span class="pln">str</span><span class="pun">(</span><span class="pln">grades</span><span class="pun">)</span></code></li><li class="L2"><code class="lang-r"><span class="pln">summary</span><span class="pun">(</span><span class="pln">grades</span><span class="pun">)</span></code></li></ol></pre>
+<hr>
+<h1 id="h1-u8BB0u5FC6"><a name="记忆" class="reference-link"></a><span class="header-link octicon octicon-link"></span>记忆</h1><pre class="prettyprint linenums prettyprinted" style=""><ol class="linenums"><li class="L0"><code class="lang-r"><span class="pln">c</span><span class="pun">()</span><span class="pln">              </span><span class="com"># 创建向量</span></code></li><li class="L1"><code class="lang-r"><span class="pln">matrix</span><span class="pun">()</span><span class="pln">         </span><span class="com"># 创建矩阵</span></code></li><li class="L2"><code class="lang-r"><span class="pln">array</span><span class="pun">()</span><span class="pln">          </span><span class="com"># 创建数组</span></code></li><li class="L3"><code class="lang-r"><span class="pln">data</span><span class="pun">.</span><span class="pln">frame</span><span class="pun">()</span><span class="pln">     </span><span class="com"># 创建数据框</span></code></li><li class="L4"><code class="lang-r"><span class="pln">factor</span><span class="pun">()</span><span class="pln">         </span><span class="com"># 创建因子</span></code></li><li class="L5"><code class="lang-r"><span class="pln">list</span><span class="pun">()</span><span class="pln">           </span><span class="com"># 创建列表</span></code></li><li class="L6"><code class="lang-r"><span class="pln">str</span><span class="pun">()</span><span class="pln">            </span><span class="com"># 查看结构</span></code></li><li class="L7"><code class="lang-r"><span class="pln">summary</span><span class="pun">()</span><span class="pln">        </span><span class="com"># 查看摘要</span></code></li><li class="L8"><code class="lang-r"><span class="pln">table</span><span class="pun">()</span><span class="pln">          </span><span class="com"># 频数表</span></code></li><li class="L9"><code class="lang-r"><span class="pln">plot</span><span class="pun">()</span><span class="pln">           </span><span class="com"># 基础绘图</span></code></li><li class="L0"><code class="lang-r"><span class="pln">read</span><span class="pun">.</span><span class="pln">table</span><span class="pun">()</span><span class="pln">     </span><span class="com"># 读取表格文件</span></code></li><li class="L1"><code class="lang-r"><span class="pln">read</span><span class="pun">.</span><span class="pln">csv</span><span class="pun">()</span><span class="pln">       </span><span class="com"># 读取 CSV 文件</span></code></li><li class="L2"><code class="lang-r"><span class="pln">getwd</span><span class="pun">()</span><span class="pln">          </span><span class="com"># 查看工作目录</span></code></li><li class="L3"><code class="lang-r"><span class="pln">help</span><span class="pun">()</span><span class="pln">           </span><span class="com"># 查看帮助</span></code></li></ol></pre>
+<p><code>
+</code></p>
+
+</body>
+</html>
