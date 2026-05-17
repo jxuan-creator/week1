@@ -1,56 +1,125 @@
-R 笔记：数据结构、数据输入与基础操作
-1. 向量 vector
-向量是 R 中最基础的数据结构，用 c() 创建。
 
+# R 语言基础入门笔记：向量、矩阵、数组、数据框、因子、列表与数据导入
+
+内容包括：
+
+- 向量 `vector`
+- 矩阵 `matrix`
+- 数组 `array`
+- 数据框 `data.frame`
+- 因子 `factor`
+- 列表 `list`
+- Tibble
+- 数据导入与导出
+- 常见函数与注意事项
+
+---
+
+## 1. 向量 Vector
+
+向量是 R 中最基本的数据结构之一，使用 `c()` 创建。
+
+```r
 a <- c(1, 2, 5, 3, 6, -2, 4)
 b <- c("one", "two", "three")
 c <- c(TRUE, TRUE, TRUE, FALSE, TRUE, FALSE)
-`
-1.1 向量中的数据类型
-R 中常见的基本类型：
+````
 
-类型	示例
-numeric 数值型	1, 2, 3.5
-character 字符型	"one", "two"
-logical 逻辑型	TRUE, FALSE
-注意：一个普通向量中通常只能存放同一种类型的数据。
+### 1.1 向量中的数据类型
 
-例如：
+R 中的向量通常要求所有元素属于同一种数据类型。
 
-x <- c(1, "two", TRUE)
-x
-R 会自动把所有元素转换为同一种类型，通常会转换成字符型。
+常见类型包括：
 
-2. 向量索引
-R 的索引从 1 开始，不是从 0 开始。
+```r
+numeric    # 数值型
+character  # 字符型
+logical    # 逻辑型 TRUE / FALSE
+```
 
+示例：
+
+```r
 a <- c("k", "j", "h", "a", "c", "m")
-2.1 取单个元素
+```
+
+这里的 `a` 是字符型向量。
+
+---
+
+## 2. 向量索引
+
+R 的索引从 `1` 开始，不是从 `0` 开始。
+
+```r
 a[3]
-结果是第 3 个元素：
+```
 
-"h"
-2.2 取多个指定位置的元素
+表示取出向量 `a` 中第 3 个元素。
+
+```r
 a[c(1, 3, 5)]
-表示取第 1、3、5 个元素。
+```
 
-2.3 取连续位置的元素
+表示取出第 1、3、5 个元素。
+
+```r
 a[2:6]
-表示取第 2 到第 6 个元素。
+```
 
-3. 矩阵 matrix
-矩阵是二维数据结构，所有元素必须是同一种类型。
+表示取出第 2 到第 6 个元素。
 
+完整示例：
+
+```r
+a <- c("k", "j", "h", "a", "c", "m")
+
+a[3]
+a[c(1, 3, 5)]
+a[2:6]
+```
+
+输出结果大致为：
+
+```r
+[1] "h"
+
+[1] "k" "h" "c"
+
+[1] "j" "h" "a" "c" "m"
+```
+
+---
+
+## 3. 矩阵 Matrix
+
+矩阵是二维数据结构，所有元素通常为同一种数据类型。
+
+使用 `matrix()` 创建矩阵。
+
+```r
 y <- matrix(1:20, nrow = 5, ncol = 4)
 y
+```
+
+这里创建了一个 5 行 4 列的矩阵。
+
 默认情况下，R 会按列填充矩阵。
 
-也就是说，1:20 会先填满第 1 列，再填第 2 列。
+---
 
-4. 创建带行名和列名的矩阵
+## 4. 创建带行名和列名的矩阵
+
+```r
 cells <- c(1, 26, 24, 68)
+
 rnames <- c("R1", "R2")
 cnames <- c("C1", "C2")
+```
+
+### 4.1 按行填充矩阵
+
+```r
 mymatrix <- matrix(
   cells,
   nrow = 2,
@@ -58,14 +127,25 @@ mymatrix <- matrix(
   byrow = TRUE,
   dimnames = list(rnames, cnames)
 )
-mymatrix
-4.1 byrow = TRUE
-表示按行填充：
 
-     C1 C2
-R1    1 26
-R2   24 68
-4.2 byrow = FALSE
+mymatrix
+```
+
+结果：
+
+```r
+   C1 C2
+R1  1 26
+R2 24 68
+```
+
+`byrow = TRUE` 表示按行填充。
+
+---
+
+### 4.2 按列填充矩阵
+
+```r
 mymatrix <- matrix(
   cells,
   nrow = 2,
@@ -73,168 +153,301 @@ mymatrix <- matrix(
   byrow = FALSE,
   dimnames = list(rnames, cnames)
 )
-mymatrix
-表示按列填充，这是默认方式：
 
-     C1 C2
-R1    1 24
-R2   26 68
-5. 矩阵索引
+mymatrix
+```
+
+结果：
+
+```r
+   C1 C2
+R1  1 24
+R2 26 68
+```
+
+`byrow = FALSE` 是默认值，表示按列填充。
+
+---
+
+## 5. 矩阵索引
+
+```r
 x <- matrix(1:10, nrow = 2)
 x
+```
+
 结果类似：
 
+```r
      [,1] [,2] [,3] [,4] [,5]
 [1,]    1    3    5    7    9
 [2,]    2    4    6    8   10
-5.1 取某一列
+```
+
+### 5.1 取某一列
+
+```r
 x[, 2]
-表示取第 2 列的所有行。
+```
 
-5.2 取某一行
+表示取第 2 列。
+
+### 5.2 取某一行
+
+```r
 x[2, ]
-表示取第 2 行的所有列。
+```
 
-5.3 取单个元素
+表示取第 2 行。
+
+### 5.3 取某一个元素
+
+```r
 x[1, 4]
+```
+
 表示取第 1 行、第 4 列的元素。
 
-5.4 取某一行的多个列
+### 5.4 取某一行的多个列
+
+```r
 x[1, c(4, 5)]
-表示取第 1 行，第 4 和第 5 列的元素。
+```
 
-6. 数组 array
-数组可以看作是多维矩阵。
+表示取第 1 行的第 4 和第 5 列。
 
-矩阵是二维数组，而 array 可以有三维、四维甚至更高维。
+---
 
+## 6. 数组 Array
+
+数组是多维数据结构，可以理解为矩阵的扩展。
+
+```r
 dim1 <- c("A1", "A2")
 dim2 <- c("B1", "B2", "B3")
 dim3 <- c("C1", "C2", "C3", "C4")
+
 z <- array(
   1:24,
   c(2, 3, 4),
   dimnames = list(dim1, dim2, dim3)
 )
+
 z
-这里的维度是：
+```
 
-c(2, 3, 4)
-含义是：
+这里创建了一个三维数组：
 
-第 1 维有 2 个元素
-第 2 维有 3 个元素
-第 3 维有 4 个元素
-总元素个数为：
+```r
+2 行 × 3 列 × 4 层
+```
 
-2 * 3 * 4 = 24
-7. 数据框 data.frame
-数据框是 R 中非常常用的数据结构。
+其中：
 
-它类似于 Excel 表格：
+```r
+dim1 # 第一维名称
+dim2 # 第二维名称
+dim3 # 第三维名称
+```
 
-每一列是一个变量
-每一行是一个观测
-不同列可以有不同的数据类型
-每一列长度必须相同
+---
+
+## 7. 数据框 Data Frame
+
+数据框是 R 中最常用的数据结构之一，类似 Excel 表格。
+
+不同列可以有不同的数据类型。
+
+```r
 patientID <- c(1, 2, 3, 4)
 age <- c(25, 34, 28, 52)
 diabetes <- c("Type1", "Type2", "Type1", "Type1")
 status <- c("Poor", "Improved", "Excellent", "Poor")
+
 patientdata <- data.frame(patientID, age, diabetes, status)
 patientdata
-8. 数据框取子集
-8.1 取前两列
+```
+
+结果类似：
+
+```r
+  patientID age diabetes    status
+1         1  25    Type1      Poor
+2         2  34    Type2  Improved
+3         3  28    Type1 Excellent
+4         4  52    Type1      Poor
+```
+
+---
+
+## 8. 数据框索引
+
+### 8.1 选择前两列
+
+```r
 patientdata[1:2]
-注意：这里取的是第 1 列和第 2 列，不是第 1 行和第 2 行。
+```
 
-8.2 根据列名取列
+返回第 1 到第 2 列。
+
+---
+
+### 8.2 按列名选择列
+
+```r
 patientdata[c("diabetes", "status")]
-8.3 使用 $ 取某一列
+```
+
+返回 `diabetes` 和 `status` 两列。
+
+---
+
+### 8.3 使用 `$` 选择某一列
+
+```r
 patientdata$age
-$ 是访问数据框中某一列的常用方式。
+```
 
-9. 交叉表 table
+返回 `age` 这一列。
+
+---
+
+## 9. 交叉表 table()
+
+`table()` 可以统计不同类别之间的组合频数。
+
+```r
 table(patientdata$diabetes, patientdata$status)
-用于统计两个分类变量的组合频数。
+```
 
-例如：
+例如统计不同糖尿病类型在不同病情状态下的数量。
 
-不同糖尿病类型
-不同病情状态
-交叉表常用于查看分类变量之间的关系。
+---
 
-10. 使用内置数据集 mtcars
-R 自带很多示例数据集，例如 mtcars。
+## 10. 使用内置数据集 mtcars
 
+R 自带一些示例数据集，例如 `mtcars`。
+
+```r
 summary(mtcars$mpg)
-summary() 会给出变量的概要统计信息，包括：
+```
 
-最小值
-第一四分位数
-中位数
-平均值
-第三四分位数
-最大值
-11. 绘图基础
+查看 `mpg` 变量的统计摘要。
+
+---
+
+## 11. 绘图 plot()
+
+```r
 plot(mtcars$mpg, mtcars$disp)
 plot(mtcars$mpg, mtcars$wt)
-plot(x, y) 用于绘制散点图。
+```
 
-例如：
+含义：
 
-plot(mtcars$mpg, mtcars$disp)
-表示：
+```r
+mtcars$mpg   # 每加仑英里数
+mtcars$disp  # 发动机排量
+mtcars$wt    # 车重
+```
 
-横轴：mpg
-纵轴：disp
-12. with() 函数
-当变量都在同一个数据框中时，可以使用 with() 简化代码。
+`plot(x, y)` 会绘制 x 和 y 的散点图。
 
-不使用 with()：
+---
 
-summary(mtcars$mpg)
-plot(mtcars$mpg, mtcars$disp)
-plot(mtcars$mpg, mtcars$wt)
-使用 with()：
+## 12. with() 函数
 
+`with()` 可以让我们在某个数据框内部直接使用列名，不需要反复写 `$`。
+
+```r
 with(mtcars, {
   summary(mpg)
   plot(mpg, disp)
   plot(mpg, wt)
 })
-在 with(mtcars, {...}) 内部，可以直接使用列名。
+```
 
-13. with() 中对象的作用域
+等价于：
+
+```r
+summary(mtcars$mpg)
+plot(mtcars$mpg, mtcars$disp)
+plot(mtcars$mpg, mtcars$wt)
+```
+
+---
+
+## 13. with() 中变量的作用域
+
+```r
 with(mtcars, {
   stats <- summary(mpg)
   stats
 })
-stats
-这里 stats 是在 with() 内部创建的，默认不会保存在外部环境中。
+```
 
-因此，在外部直接运行：
+这里的 `stats` 只存在于 `with()` 的局部环境中。
 
+因此，如果在外部运行：
+
+```r
 stats
+```
+
 可能会报错：
 
-object 'stats' not found
-如果希望把对象保存到外部环境，可以使用 <<-：
+```r
+Error: object 'stats' not found
+```
 
+---
+
+### 13.1 使用 `<<-` 保存到全局环境
+
+```r
 with(mtcars, {
+  nokeepstats <- summary(mpg)
   keepstats <<- summary(mpg)
 })
+```
+
+其中：
+
+```r
+nokeepstats <- summary(mpg)
+```
+
+只在局部环境中存在。
+
+```r
+keepstats <<- summary(mpg)
+```
+
+会把结果保存到全局环境。
+
+所以：
+
+```r
+nokeepstats
+```
+
+可能报错。
+
+而：
+
+```r
 keepstats
-注意
-<<- 是超赋值符号，会把对象赋值到外部环境。
+```
 
-初学者不建议频繁使用 <<-，因为它可能让代码变得不容易追踪。
+可以正常输出。
 
-更推荐这样写：
+> 注意：初学者应谨慎使用 `<<-`，因为它会修改全局环境，可能让代码难以维护。
 
-stats <- with(mtcars, summary(mpg))
-stats
-14. 设置数据框行名
+---
+
+## 14. 设置数据框行名
+
+```r
 patientdata <- data.frame(
   patientID,
   age,
@@ -242,273 +455,452 @@ patientdata <- data.frame(
   status,
   row.names = patientID
 )
+
 patientdata
-这里使用 patientID 作为行名。
+```
 
-行名可以帮助标识每一行，但在现代 R 数据分析中，更推荐把 ID 保留为普通列，而不是行名。
+这里使用 `patientID` 作为数据框的行名。
 
-15. 因子 factor
+---
+
+## 15. 因子 Factor
+
 因子用于表示分类变量。
 
 例如：
 
+```r
 diabetes <- c("Type1", "Type2", "Type1", "Type1")
-diabetes <- factor(diabetes)
-diabetes 是无序分类变量。
-
-16. 有序因子 ordered factor
-有些分类变量是有顺序的，例如病情状态：
-
 status <- c("Poor", "Improved", "Excellent", "Poor")
+```
+
+可以将它们转换为因子：
+
+```r
+diabetes <- factor(diabetes)
+```
+
+---
+
+## 16. 有序因子 Ordered Factor
+
+如果分类变量有顺序，例如：
+
+```r
+Poor < Improved < Excellent
+```
+
+可以使用有序因子。
+
+```r
 status <- factor(
   status,
   ordered = TRUE,
   levels = c("Poor", "Improved", "Excellent")
 )
-这里表示：
+```
 
+这里的顺序为：
+
+```r
 Poor < Improved < Excellent
-适用于有等级关系的变量。
+```
 
-17. 给数值编码添加标签
-例如性别变量可能原本是：
+---
 
+## 17. 使用 labels 设置因子标签
+
+代码中出现了：
+
+```r
+sex <- factor(
+  sex,
+  levels = c(1, 2),
+  labels = c("Male", "Female")
+)
+```
+
+这表示：
+
+```r
+1 -> Male
+2 -> Female
+```
+
+不过需要注意：在运行这段代码前，必须先定义 `sex`。
+
+例如：
+
+```r
 sex <- c(1, 2, 1, 2)
-可以转换为因子：
 
 sex <- factor(
   sex,
   levels = c(1, 2),
   labels = c("Male", "Female")
 )
-注意
-在原代码中有一段：
+```
 
-sex <- factor(
-  sex,
-  levels = c(1, 2),
-  labels = c("Male", "Female")
-)
-但在这段代码之前并没有创建 sex 对象，所以会报错。
+否则会报错：
 
-应先定义：
+```r
+Error: object 'sex' not found
+```
 
-sex <- c(1, 2, 1, 2)
-再进行因子转换。
+---
 
-18. 查看数据结构
+## 18. 查看数据结构 str()
+
+```r
 str(patientdata)
-str() 用于查看对象结构。
+```
 
-它可以显示：
+`str()` 可以查看对象的结构，包括：
 
-数据框有多少行、多少列
-每一列的变量类型
-每一列的部分数据
-19. 查看数据摘要
+* 数据类型
+* 列名
+* 每列的类型
+* 部分数据内容
+
+---
+
+## 19. 查看统计摘要 summary()
+
+```r
 summary(patientdata)
-summary() 会根据变量类型给出不同结果：
+```
 
-变量类型	summary 结果
-数值型	最小值、最大值、均值、中位数等
-因子型	各类别频数
-字符型	简单长度和类型信息
-20. 列表 list
-列表可以存放不同类型的对象。
+`summary()` 会根据变量类型给出不同摘要。
 
+对于数值型变量，会显示：
+
+```r
+Min.
+1st Qu.
+Median
+Mean
+3rd Qu.
+Max.
+```
+
+对于因子变量，会显示每个类别的数量。
+
+---
+
+## 20. 列表 List
+
+列表可以包含不同类型的对象。
+
+```r
 g <- "My First List"
 h <- c(25, 26, 18, 39)
 j <- matrix(1:10, nrow = 5)
 k <- c("one", "two", "three")
+
 mylist <- list(
   title = g,
   ages = h,
   j,
   k
 )
+
 mylist
-列表中可以包含：
+```
 
-字符串
-向量
-矩阵
-数据框
-其他列表
-21. 访问列表元素
-21.1 用位置访问
+这个列表中包含：
+
+```r
+title  # 字符串
+ages   # 数值向量
+j      # 矩阵
+k      # 字符向量
+```
+
+---
+
+## 21. 访问列表元素
+
+### 21.1 使用位置访问
+
+```r
 mylist[[2]]
-表示取列表中的第 2 个元素。
+```
 
-21.2 用名称访问
+返回列表中的第 2 个元素。
+
+---
+
+### 21.2 使用名称访问
+
+```r
 mylist[["ages"]]
-也可以写成：
+```
 
-mylist$ages
-22. [] 和 [[]] 的区别
-这是 R 初学者容易混淆的地方。
+返回名为 `ages` 的元素。
 
-写法	含义
-mylist[2]	返回一个子列表
-mylist[[2]]	返回列表中真正的第 2 个元素
-例如：
+注意：
 
+```r
 mylist[2]
-返回的仍然是 list。
+```
 
+返回的是一个子列表。
+
+```r
 mylist[[2]]
-返回的是 ages 对应的向量。
+```
 
-23. tibble
-tibble 是 tidyverse 中常用的数据框形式。
+返回的是列表中的实际元素。
+
+---
+
+## 22. Tibble
+
+`tibble` 是现代 R 中常用的数据框格式，属于 tidyverse 生态。
 
 安装：
 
+```r
 install.packages("tibble")
+```
+
 加载：
 
+```r
 library(tibble)
+```
+
 将普通数据框转换为 tibble：
 
+```r
 mtcars <- as_tibble(mtcars)
 mtcars
-tibble 相比 data.frame 的特点：
+```
 
-打印更友好
-不会一次性显示过多行和列
-子集操作更稳定
-更适合 tidyverse 工作流
-24. tibble 中取列
+---
+
+## 23. Tibble 中选择列
+
+```r
 mtcars[, "mpg"]
-在 tibble 中，这通常返回 tibble，而不是向量。
+```
 
-也可以明确写：
+或者：
 
+```r
 mtcars[, "mpg", drop = FALSE]
-如果想取出向量，可以使用：
+```
 
-mtcars$mpg
-或：
+在 tibble 中，选出的单列通常仍然保持为 tibble。
 
-mtcars[["mpg"]]
-25. 把行名转换为普通列
-传统 data.frame 可以有行名，例如 mtcars 原本的车型名称存在行名中。
+---
 
-可以使用：
+## 24. 将行名转换为普通列
 
-library(tibble)
-mtcars_with_names <- rownames_to_column(
-  mtcars,
-  var = "carname"
-)
-mtcars_with_names <- as_tibble(mtcars_with_names)
-mtcars_with_names
-注意
-如果已经把 mtcars 转换成 tibble，原来的行名可能会丢失。
+原始 `mtcars` 数据集中，汽车名称是行名。
 
-更稳妥的写法是：
-
+```r
 data(mtcars)
+
 mtcars_with_names <- rownames_to_column(
   mtcars,
   var = "carname"
 )
+
 mtcars_with_names <- as_tibble(mtcars_with_names)
-26. 手动创建空数据框
+
+mtcars_with_names
+```
+
+这里使用 `rownames_to_column()` 将行名转换为名为 `carname` 的普通列。
+
+---
+
+## 25. 手动创建空数据框
+
+```r
 mydata <- data.frame(
   age = numeric(0),
   gender = character(0)
 )
-这里创建了一个空数据框：
+```
 
-age 是数值型列
-gender 是字符型列
-27. edit() 和 fix()
+这会创建一个空数据框，包含两列：
+
+```r
+age     # 数值型
+gender  # 字符型
+```
+
+---
+
+## 26. 使用 edit() 和 fix() 编辑数据
+
+```r
 mydata <- edit(mydata)
 fix(mydata)
-这两个函数可以打开交互式数据编辑器。
+```
 
-注意
-这类函数依赖图形界面环境。
+含义：
 
-在 RStudio 中可能可以使用，但在某些终端或服务器环境中可能无法正常打开。
+```r
+edit(mydata) # 打开编辑窗口，并返回修改后的数据
+fix(mydata)  # 直接修改对象
+```
 
-28. 从文本读取数据
+> 注意：这两个函数通常在 R GUI 或 RStudio 中使用，在某些非交互环境中可能无法正常打开编辑窗口。
+
+---
+
+## 27. 从文本读取数据
+
+```r
 mydatatxt <- "
 age gender weight
 25 m 166
 30 f 115
 18 f 120
 "
+
 mydata <- read.table(
   header = TRUE,
   text = mydatatxt
 )
+
 mydata
-这里直接从字符串读取表格数据。
+```
+
+这里使用 `read.table()` 从字符串文本中读取表格数据。
 
 参数说明：
 
-参数	含义
-header = TRUE	第一行是变量名
-text = mydatatxt	数据来自文本字符串
-29. read.table() 的一般形式
+```r
+header = TRUE
+```
+
+表示第一行是列名。
+
+```r
+text = mydatatxt
+```
+
+表示数据来源是文本字符串。
+
+---
+
+## 28. read.table() 基本格式
+
+代码中出现：
+
+```r
 mydataframe <- read.table(file, options)
-这只是一个模板，不是可以直接运行的完整代码。
+```
 
-实际使用时需要写成：
+这是一个通用写法，表示：
 
+```r
+read.table(文件路径, 参数选项)
+```
+
+实际使用时需要替换为具体文件名和参数。
+
+例如：
+
+```r
 mydataframe <- read.table(
-  "filename.txt",
+  "data.txt",
   header = TRUE
 )
-或：
+```
 
-mydataframe <- read.table(
-  "data.csv",
-  header = TRUE,
-  sep = ","
-)
-30. 查看当前工作目录
+---
+
+## 29. 查看当前工作目录
+
+```r
 getwd()
-getwd() 用于查看当前工作目录。
+```
 
-当你读取文件或写入文件时，如果只写文件名，R 会默认在当前工作目录中查找或保存文件。
+`getwd()` 用于查看当前 R 的工作目录。
 
-31. 写入 CSV 文件
+读取或写入文件时，如果只写文件名，R 会默认在当前工作目录下寻找或保存文件。
+
+---
+
+## 30. 写入 CSV 文件
+
+```r
 studentgrades_text <- 'StudentID,First,Last,Math,Science,Social Studies
 011,Bob,Smith,90,80,67
 012,Jane,Weary,75,,80
 010,Dan,"Thornton, III",65,75,70
 040,Mary,"O\'Leary",90,95,92'
-writeLines(studentgrades_text, "studentgrades.csv")
-这段代码会在当前工作目录下创建一个名为：
 
+writeLines(studentgrades_text, "studentgrades.csv")
+```
+
+这里创建了一个 CSV 文件：
+
+```r
 studentgrades.csv
-的文件。
+```
 
 检查文件是否存在：
 
+```r
 file.exists("studentgrades.csv")
-32. 使用 read.table() 读取 CSV 文件
+```
+
+---
+
+## 31. 使用 read.table() 读取 CSV
+
+```r
 grades <- read.table(
   "studentgrades.csv",
   header = TRUE,
   row.names = "StudentID",
   sep = ","
 )
+
 grades
+```
+
 参数说明：
 
-参数	含义
-"studentgrades.csv"	文件名
-header = TRUE	第一行是列名
-row.names = "StudentID"	使用 StudentID 作为行名
-sep = ","	文件以逗号分隔
-33. 查看读取后的数据结构
-str(grades)
-str() 可以检查每一列是否被正确读取成期望的数据类型。
+```r
+header = TRUE
+```
 
-34. 使用 colClasses 指定列类型
+第一行是列名。
+
+```r
+row.names = "StudentID"
+```
+
+使用 `StudentID` 作为行名。
+
+```r
+sep = ","
+```
+
+说明文件使用逗号分隔。
+
+---
+
+## 32. 查看读取后数据结构
+
+```r
+str(grades)
+```
+
+`str()` 可以帮助检查数据读取是否正确。
+
+---
+
+## 33. 使用 colClasses 指定列类型
+
+```r
 grades <- read.table(
   "studentgrades.csv",
   header = TRUE,
@@ -522,120 +914,181 @@ grades <- read.table(
     "numeric"
   )
 )
+
 grades
 str(grades)
-这里指定各列的数据类型。
+```
 
-由于 StudentID 被用作行名，所以 colClasses 对剩余列生效。
+`colClasses` 用于指定每一列的数据类型。
+
+这里需要注意：
+
+因为 `StudentID` 被设置为了行名，所以 `colClasses` 对剩余列生效。
 
 剩余列是：
 
+```r
 First
 Last
 Math
 Science
 Social.Studies
-对应类型是：
+```
 
+因此对应类型是：
+
+```r
 character
 character
 numeric
 numeric
 numeric
-35. 查看帮助文档
+```
+
+---
+
+## 34. 查看帮助文档
+
+```r
 help(read.table)
+```
+
 也可以写成：
 
+```r
 ?read.table
-用于查看函数说明、参数和示例。
+```
 
-36. 使用 readr 读取数据
+用于查看函数说明。
+
+---
+
+## 35. 使用 readr 包读取 CSV
+
 安装：
 
+```r
 install.packages("readr")
+```
+
 加载：
 
+```r
 library(readr)
-不过你给出的代码中使用的是：
+```
 
+读取 CSV：
+
+```r
 grades_csv <- read.csv(
   "studentgrades.csv",
   row.names = "StudentID"
 )
-read.csv() 是 base R 自带函数，不需要加载 readr。
 
 grades_csv
 str(grades_csv)
-37. read.table() 和 read.csv() 的关系
-read.csv() 本质上是 read.table() 的简化版本，专门用于读取 CSV 文件。
+```
 
-例如：
+`read.csv()` 是读取 CSV 文件的常用函数。
 
-read.csv("studentgrades.csv")
-大致相当于：
+---
 
-read.table(
-  "studentgrades.csv",
-  header = TRUE,
-  sep = ","
-)
-38. 读取 Excel 文件
+## 36. 读取 Excel 文件
+
 安装：
 
+```r
 install.packages("readxl")
+```
+
 加载：
 
+```r
 library(readxl)
-读取 Excel 文件：
+```
 
+读取 Excel：
+
+```r
 workbook <- "c:/myworkbook.xlsx"
+
 mydataframe <- read_xlsx(workbook, 1)
+
 mydataframe
-其中：
+```
 
-workbook 是 Excel 文件路径
-1 表示读取第一个工作表
-也可以指定工作表名称：
+说明：
 
-mydataframe <- read_xlsx(workbook, sheet = "Sheet1")
-39. 修改数据框列名
+```r
+read_xlsx(workbook, 1)
+```
+
+表示读取 Excel 文件中的第 1 个工作表。
+
+---
+
+## 37. 修改数据框列名
+
+```r
 names(patientdata)[2] <- "Age at hospitalization (in years)"
 patientdata
-names(patientdata) 返回数据框的列名。
+```
 
+这里把 `patientdata` 的第 2 列列名修改为：
+
+```r
+Age at hospitalization (in years)
+```
+
+查看所有列名：
+
+```r
 names(patientdata)
-如果想修改第 2 列列名，可以写：
+```
 
-names(patientdata)[2] <- "Age at hospitalization (in years)"
-40. 添加新变量
-可以用 $ 给数据框添加新列。
+---
 
-例如：
+## 38. 添加新变量
 
+代码中出现：
+
+```r
+patientdata$gender <- factor(
+  patientdata$gender,
+  levels = c(1, 2),
+  labels = c("male", "female")
+)
+```
+
+这段代码的目标是把 `gender` 变量转换为因子。
+
+但是要注意：如果 `patientdata` 中原本没有 `gender` 这一列，直接运行会出错或得到不符合预期的结果。
+
+更完整的写法应该是：
+
+```r
 patientdata$gender <- c(1, 2, 1, 2)
-然后可以转换为因子：
 
 patientdata$gender <- factor(
   patientdata$gender,
   levels = c(1, 2),
   labels = c("male", "female")
 )
-注意
-原代码中直接写：
+```
 
-patientdata$gender <- factor(
-  patientdata$gender,
-  levels = c(1, 2),
-  labels = c("male", "female")
-)
-但如果 patientdata 中还没有 gender 这一列，会出错或得到不符合预期的结果。
+然后查看：
 
-建议先创建：
+```r
+patientdata
+str(patientdata)
+summary(patientdata)
+```
 
-patientdata$gender <- c(1, 2, 1, 2)
-再转换。
+---
 
-41. 保存 R 命令历史
+## 39. 保存 R 命令历史
+
+```r
 savehistory(
   file = paste0(
     "Lijiaxuan week1_R_history_",
@@ -643,147 +1096,181 @@ savehistory(
     ".Rhistory"
   )
 )
-这段代码会把当前 R 会话中的命令历史保存到文件中。
+```
+
+这段代码会保存当前 R 会话的命令历史。
 
 文件名中包含当前时间，例如：
 
-Lijiaxuan week1_R_history_20260516_153045.Rhistory
+```r
+Lijiaxuan week1_R_history_20260101_153000.Rhistory
+```
+
 其中：
 
+```r
 Sys.time()
-获取当前系统时间。
+```
 
+获取当前时间。
+
+```r
 format(Sys.time(), "%Y%m%d_%H%M%S")
-把时间格式化为：
+```
 
+将时间格式化为：
+
+```r
 年月日_时分秒
-常见易错点总结
-1. R 的索引从 1 开始
+```
+
+```r
+paste0()
+```
+
+用于拼接字符串。
+
+---
+
+# 初学者常见注意事项
+
+## 1. R 的索引从 1 开始
+
+```r
 a[1]
+```
+
 表示第一个元素。
 
-2. 对象名会被覆盖
+不是：
+
+```r
+a[0]
+```
+
+---
+
+## 2. 对象名重复会覆盖旧对象
+
+代码中多次使用：
+
+```r
+a <- ...
+```
+
+后面的赋值会覆盖前面的 `a`。
+
 例如：
 
-a <- c(1, 2, 5, 3, 6, -2, 4)
-a <- c("k", "j", "h", "a", "c", "m")
-第二次赋值会覆盖第一次的 a。
+```r
+a <- c(1, 2, 3)
+a <- c("k", "j", "h")
+```
 
-3. matrix 默认按列填充
-matrix(1:6, nrow = 2)
-结果是：
+最后 `a` 会变成字符向量，而不是数值向量。
 
-     [,1] [,2] [,3]
-[1,]    1    3    5
-[2,]    2    4    6
-如果想按行填充，需要：
+---
 
-matrix(1:6, nrow = 2, byrow = TRUE)
-4. 数据框取列时注意写法
-patientdata[1:2]
-取第 1、2 列。
+## 3. 运行代码前要确保变量已经存在
 
-patientdata[1:2, ]
-取第 1、2 行。
+例如：
 
-patientdata[, 1:2]
-取第 1、2 列。
+```r
+sex <- factor(sex, ...)
+```
 
-5. 因子 levels 的顺序很重要
-对于有序因子：
+如果之前没有定义 `sex`，会报错。
+
+应先创建：
+
+```r
+sex <- c(1, 2, 1, 2)
+```
+
+---
+
+## 4. 包需要先安装，再加载
+
+```r
+install.packages("tibble")
+library(tibble)
+```
+
+
+
+---
+
+## 5. `$` 常用于访问数据框中的列
+
+```r
+patientdata$age
+```
+
+表示访问 `patientdata` 数据框中的 `age` 列。
+
+---
+
+## 6. `str()` 和 `summary()` 很适合检查数据
+
+```r
+str(patientdata)
+summary(patientdata)
+```
+
+
+
+---
+
+# 完整示例：创建并查看患者数据
+
+```r
+patientID <- c(1, 2, 3, 4)
+age <- c(25, 34, 28, 52)
+diabetes <- c("Type1", "Type2", "Type1", "Type1")
+status <- c("Poor", "Improved", "Excellent", "Poor")
+
+diabetes <- factor(diabetes)
 
 status <- factor(
   status,
   ordered = TRUE,
   levels = c("Poor", "Improved", "Excellent")
 )
-顺序表示：
 
-Poor < Improved < Excellent
-如果顺序写错，后续分析结果可能会受影响。
-
-6. 使用变量前必须先创建变量
-下面这段会出错：
-
-sex <- factor(sex)
-如果之前没有定义 sex。
-
-应先写：
-
-sex <- c(1, 2, 1, 2)
-sex <- factor(sex)
-7. install.packages() 通常只需要运行一次
-安装包：
-
-install.packages("tibble")
-加载包：
-
-library(tibble)
-通常每次打开新的 R 会话，只需要重新运行：
-
-library(tibble)
-不需要每次都重新安装。
-
-8. 读取文件时要注意工作目录
-查看当前工作目录：
-
-getwd()
-如果文件不在当前工作目录，需要提供完整路径：
-
-read.csv("C:/Users/YourName/Desktop/studentgrades.csv")
-或者先设置工作目录：
-
-setwd("C:/Users/YourName/Desktop")
-本章核心知识框架
-R 中常见数据结构
-数据结构	维度	是否允许不同类型	典型用途
-vector	一维	否	存储一组同类型数据
-matrix	二维	否	数值矩阵、数学计算
-array	多维	否	多维数据
-data.frame	二维	是	表格数据、统计分析
-factor	一维	分类变量	分组、类别分析
-list	可嵌套	是	存储复杂对象
-tibble	二维	是	tidyverse 风格数据框
-建议练习
-练习 1：创建向量
-height <- c(170, 165, 180, 175)
-weight <- c(65, 55, 80, 70)
-height
-weight
-练习 2：创建数据框
-students <- data.frame(
-  id = c(1, 2, 3),
-  name = c("Tom", "Mary", "Jack"),
-  score = c(85, 92, 78)
+patientdata <- data.frame(
+  patientID,
+  age,
+  diabetes,
+  status
 )
-students
-练习 3：查看数据结构
-str(students)
-summary(students)
-练习 4：添加因子变量
-students$grade <- c("B", "A", "C")
-students$grade <- factor(
-  students$grade,
-  ordered = TRUE,
-  levels = c("C", "B", "A")
-)
-summary(students)
-练习 5：读取 CSV 文件
-grades <- read.csv("studentgrades.csv")
-str(grades)
-summary(grades)
-记忆
-c()              # 创建向量
-matrix()         # 创建矩阵
-array()          # 创建数组
-data.frame()     # 创建数据框
-factor()         # 创建因子
-list()           # 创建列表
-str()            # 查看结构
-summary()        # 查看摘要
-table()          # 频数表
-plot()           # 基础绘图
-read.table()     # 读取表格文件
-read.csv()       # 读取 CSV 文件
-getwd()          # 查看工作目录
-help()           # 查看帮助
+
+patientdata
+str(patientdata)
+summary(patientdata)
+table(patientdata$diabetes, patientdata$status)
+```
+
+---
+
+# 总结
+
+
+| 内容                    | 说明           |
+| --------------------- | ------------ |
+| 向量                    | 一维数据结构       |
+| 矩阵                    | 二维、同类型数据结构   |
+| 数组                    | 多维数据结构       |
+| 数据框                   | 表格型数据结构，最常用  |
+| 因子                    | 分类变量         |
+| 有序因子                  | 有顺序的分类变量     |
+| 列表                    | 可存放不同类型对象    |
+| tibble                | 更现代的数据框      |
+| read.table / read.csv | 读取文本和 CSV 文件 |
+| read_xlsx             | 读取 Excel 文件  |
+| str / summary         | 检查数据结构和摘要    |
+| plot                  | 基础绘图         |
+
+
+
+```
+```
